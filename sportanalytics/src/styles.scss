@@ -1,1 +1,43 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --paper: #eef0f3;
+  --surface: #ffffff;
+  --ink: #1e2330;
+  --muted: #5a6272;
+  --line: #cdd1da;
+  --red: #9e1919;
+ 
+  --gold: #c9a227;
+  --silver: #9aa3af;
+  --bronze: #b26b3a;
+ 
+  --radius-lg: 14px;
+  --radius-sm: 8px;
+ 
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+}
+ 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+ 
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+ 
+a {
+  color: inherit;
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
