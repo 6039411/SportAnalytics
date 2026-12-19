@@ -1,0 +1,82 @@
+<header class="page-head">
+  <h1>Coureurs</h1>
+  <p class="muted">Bekijk coureursprofielen en de kampioenschapsstanden.</p>
+</header>
+
+<div class="kerb"></div>
+
+<div class="columns">
+  <section class="panel">
+    <header class="panel__head">
+      <h2>Alle coureurs</h2>
+      <p class="muted">{{ filteredDrivers().length }} coureurs</p>
+    </header>
+
+    <div class="panel__tools">
+      <label class="search">
+        <span class="material-icons" aria-hidden="true">search</span>
+        <input type="search" placeholder="Zoek op naam" aria-label="Zoek een coureur op naam" (input)="onSearch($event)" />
+      </label>
+    </div>
+
+    <ul class="drivers">
+      @for (driver of filteredDrivers(); track driver.driverid) {
+        <li>
+          <a class="driver" routerLink="/coureurs/{{ driver.driverid }}">
+            <span>
+              <span class="driver__name">{{ driver.forename }} {{ driver.surname }}</span>
+              <span class="driver__nat">{{ driver.nationality }}</span>
+            </span>
+            <span class="material-icons" aria-hidden="true">chevron_right</span>
+          </a>
+        </li>
+      } @empty {
+        <li class="empty">Geen coureurs gevonden.</li>
+      }
+    </ul>
+  </section>
+
+  <section class="panel">
+    <header class="panel__head panel__head--row">
+      <h2>Kampioenschapstand</h2>
+
+      <label class="dropdown">
+        <select aria-label="Kies een seizoen" (change)="onYearChange($event)">
+          @for (season of seasons(); track season.year) {
+            <option [value]="season.year" [selected]="season.year === year()">{{ season.year }}</option>
+          }
+        </select>
+        <span class="material-icons dropdown__icon" aria-hidden="true">expand_more</span>
+      </label>
+    </header>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Coureur</th>
+            <th class="num">Punten</th>
+            <th class="num">Zeges</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (standing of topStandings(); track standing.driverid) {
+            <tr>
+              <td class="pos">{{ standing.position }}</td>
+              <td>
+                <a class="link" routerLink="/coureurs/{{ standing.driverid }}">
+                  {{ standing.forename }} {{ standing.surname }}
+                </a>
+              </td>
+              <td class="num">{{ standing.points }}</td>
+              <td class="num">{{ standing.wins }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="panel__foot">Top 10 van {{ standings().length }} coureurs in {{ year() }}</p>
+  </section>
+</div>

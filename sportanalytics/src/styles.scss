@@ -1,3 +1,5 @@
+/* Globale stijlen: kleuren, lettertypen en basis. Alle componenten kunnen deze variabelen gebruiken. */
+
 :root {
   --paper: #eef0f3;
   --surface: #ffffff;
@@ -5,24 +7,24 @@
   --muted: #5a6272;
   --line: #cdd1da;
   --red: #9e1919;
- 
+
   --gold: #c9a227;
   --silver: #9aa3af;
   --bronze: #b26b3a;
- 
+
   --radius-lg: 14px;
   --radius-sm: 8px;
- 
+
   --font-display: 'Barlow Condensed', sans-serif;
   --font-body: 'Barlow', sans-serif;
 }
- 
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
- 
+
 body {
   margin: 0;
   background: var(--paper);
@@ -31,13 +33,216 @@ body {
   font-size: 1rem;
   line-height: 1.5;
 }
- 
+
 a {
   color: inherit;
 }
- 
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+
+/* ======================================================
+   Gedeelde onderdelen voor Coureurs, Teams en Circuits
+   (boxen, tabellen, kerb-streep, dropdown)
+   ====================================================== */
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.muted {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.material-icons {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  vertical-align: middle;
+}
+
+/* Rood-witte kerb-streep */
+.kerb {
+  height: 10px;
+  margin: 20px 0 28px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--red) 0 28px, #fff 28px 56px);
+  outline: 1px solid var(--line);
+}
+
+.page-head {
+  padding-top: 24px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 24px 0 16px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Box met kop */
+.panel {
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.panel__head {
+  padding: 18px 20px 16px;
+
+  &--row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px solid var(--line);
+  }
+}
+
+.panel__foot {
+  margin: 0;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.empty {
+  padding: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+  display: inline-flex;
+
+  select {
+    min-width: 110px;
+    padding: 8px 36px 8px 12px;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    appearance: none;
+
+    &:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 2px;
+    }
+  }
+
+  .dropdown__icon {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+}
+
+/* Tabel */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 12px 20px;
+  text-align: left;
+}
+
+th {
+  border-bottom: 2px solid var(--ink);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  border-bottom: 1px solid var(--line);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.pos {
+  width: 3.5rem;
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.num {
+  text-align: right;
+}
+
+.cell-title {
+  display: block;
+  font-weight: 600;
+}
+
+.cell-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+a.link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 640px) {
+  th,
+  td {
+    padding: 10px 12px;
+  }
+
+  .panel__head {
+    padding: 16px 14px 14px;
   }
 }
