@@ -1,0 +1,81 @@
+<header class="page-head">
+  <h1>Teams</h1>
+  <p class="muted">Bekijk Formule 1-teams en de constructeursstand.</p>
+</header>
+
+<div class="kerb"></div>
+
+<div class="columns">
+  <!-- Links: alle teams met zoekveld -->
+  <section class="panel">
+    <header class="panel__head">
+      <h2>Alle teams</h2>
+      <p class="muted">{{ teams().length }} teams</p>
+    </header>
+
+    <div class="panel__tools">
+      <label class="search">
+        <span class="material-icons" aria-hidden="true">search</span>
+        <input type="search" placeholder="Zoek op teamnaam" aria-label="Zoek een team op naam" (input)="onSearch($event)" />
+      </label>
+    </div>
+
+    <ul class="teams">
+      @for (team of visibleTeams(); track team.constructorid) {
+        <li class="team">
+          <span class="team__name">{{ team.name }}</span>
+          <span class="team__nat">{{ team.nationality }}</span>
+        </li>
+      } @empty {
+        <li class="empty">Geen teams gevonden.</li>
+      }
+    </ul>
+
+    <p class="panel__foot">Eerste {{ visibleTeams().length }} van {{ filteredTeams().length }} teams</p>
+  </section>
+
+  <!-- Rechts: constructeursstand van een gekozen jaar -->
+  <section class="panel">
+    <header class="panel__head panel__head--row">
+      <h2>Constructeursstand</h2>
+
+      <label class="dropdown">
+        <select aria-label="Kies een seizoen" (change)="onYearChange($event)">
+          @for (season of seasons(); track season.year) {
+            <option [value]="season.year" [selected]="season.year === year()">{{ season.year }}</option>
+          }
+        </select>
+        <span class="material-icons dropdown__icon" aria-hidden="true">expand_more</span>
+      </label>
+    </header>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Team</th>
+            <th class="num">Punten</th>
+            <th class="num">Zeges</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (standing of standings(); track standing.constructorid) {
+            <tr>
+              <td class="pos">{{ standing.position }}</td>
+              <td><span class="cell-title">{{ standing.name }}</span></td>
+              <td class="num">{{ standing.points | number: '1.0-1' }}</td>
+              <td class="num">{{ standing.wins }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty">Geen constructeursstand beschikbaar voor {{ year() }}.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="panel__foot">Alle {{ standings().length }} teams</p>
+  </section>
+</div>

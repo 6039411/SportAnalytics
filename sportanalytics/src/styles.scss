@@ -246,3 +246,46 @@ a.link {
     padding: 16px 14px 14px;
   }
 }
+
+/* Zoekveld en filters (Coureurs, Teams, Circuits) */
+.panel__tools {
+  padding: 0 20px 16px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+
+  &:focus-within {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    outline: none;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  /* Alleen het label boven het veld is klein en vet */
+  > span:first-child {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+}
