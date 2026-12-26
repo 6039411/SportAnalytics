@@ -16,7 +16,6 @@ h1 {
 .muted {
   margin: 4px 0 0;
   font-weight: 500;
-  color:#610707
 }
 
 .material-icons {
@@ -129,6 +128,10 @@ h1 {
   flex-direction: column;
   gap: 4px;
   min-width: 0;
+}
+
+.section-title {
+  margin: 0 0 12px;
 }
 
 .race__name {

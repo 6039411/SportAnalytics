@@ -1,6 +1,6 @@
 <header class="page-head">
   <h1>Circuits</h1>
-  <p class="muted">{{ circuits().length }} Formule 1-circuits</p>
+  <p>{{ circuits().length }} Formule 1-circuits van de wereld.</p>
 </header>
 
 <div class="kerb"></div>
@@ -31,7 +31,7 @@
 <ul class="grid">
   @for (circuit of visibleCircuits(); track circuit.circuitid) {
     <li class="circuit">
-      <span class="circuit__name">{{ circuit.name }}</span>
+      <h2 class="circuit__name">{{ circuit.name }}</h2>
       <span class="circuit__meta">{{ circuit.location }} · {{ circuit.country }}</span>
     </li>
   } @empty {

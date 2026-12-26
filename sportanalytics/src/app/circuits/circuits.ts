@@ -1,4 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
+import { Meta } from '@angular/platform-browser';
 import { Data } from '../data';
 import { Circuit } from '../circuit';
 
@@ -35,7 +36,11 @@ export class Circuits {
 
   visibleCircuits = computed(() => this.filteredCircuits().slice(0, this.limit));
 
-  constructor(private data: Data) {
+  constructor(private data: Data, private meta: Meta) {
+    this.meta.updateTag({ name: 'description', content: 'Ontdek alle Formule 1-circuits van de wereld. Zoek op circuit of plaats, filter op land en bekijk waar de Grands Prix zijn gereden.' });
+    this.meta.updateTag({ name: 'keywords', content: 'formule 1, circuits, landen, grand prix' });
+    this.meta.updateTag({ name: 'author', content: 'Spuranthi Srirangam' });
+
     this.data.getCircuits().subscribe((response) => {
       const sorted = [...(response ?? [])].sort((a, b) => a.name.localeCompare(b.name));
       this.circuits.set(sorted);

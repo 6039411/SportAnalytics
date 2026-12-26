@@ -1,5 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Meta } from '@angular/platform-browser';
 import { Data } from '../data';
 import { Driver } from '../driver';
 import { DriverStanding } from '../driver-standing';
@@ -27,7 +28,11 @@ export class Coureurs {
 
   topStandings = computed(() => this.standings().slice(0, 10));
 
-  constructor(private data: Data) {
+  constructor(private data: Data, private meta: Meta) {
+    this.meta.updateTag({ name: 'description', content: 'Bekijk alle Formule 1-coureurs sinds 1950 en de kampioenschapstand per seizoen. Zoek een coureur op naam en open zijn profiel met alle race-uitslagen.' });
+    this.meta.updateTag({ name: 'keywords', content: 'formule 1, coureurs, kampioenschapstand, profiel' });
+    this.meta.updateTag({ name: 'author', content: 'Spuranthi Srirangam' });
+
     this.data.getDrivers().subscribe((response) => {
       this.drivers.set(response ?? []);
     });

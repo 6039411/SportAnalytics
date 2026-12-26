@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Meta } from '@angular/platform-browser';
 import { Data } from '../data';
 import { Season } from '../season';
 import { Race } from '../race';
@@ -24,7 +25,12 @@ export class Races {
   // De eerste drie uit de uitslag = het podium
   podium = computed(() => this.results().slice(0, 3));
 
-  constructor(private data: Data, private route: ActivatedRoute, private router: Router) {
+  // meta tags voor SEO
+  constructor(private data: Data, private route: ActivatedRoute, private router: Router, private meta: Meta) {
+    this.meta.updateTag({ name: 'description', content: 'Alle Formule 1-races per seizoen van 1950 tot en met 2025: bekijk de datum, circuit en land van elke Grand Prix en open de volledige uitslag met podium en punten.' });
+    this.meta.updateTag({ name: 'keywords', content: 'formule 1, races, seizoenen, uitslagen, podium' });
+    this.meta.updateTag({ name: 'author', content: 'Spuranthi Srirangam' });
+
     this.data.getSeasons().subscribe((response) => {
       this.seasons.set(response ?? []);
     });

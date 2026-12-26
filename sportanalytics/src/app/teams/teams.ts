@@ -1,5 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
+import { Meta } from '@angular/platform-browser';
 import { Data } from '../data';
 import { Team } from '../team';
 import { TeamStanding } from '../team-standing';
@@ -28,7 +29,11 @@ export class Teams {
 
   visibleTeams = computed(() => this.filteredTeams().slice(0, this.limit));
 
-  constructor(private data: Data) {
+  constructor(private data: Data, private meta: Meta) {
+    this.meta.updateTag({ name: 'description', content: 'Alle Formule 1-teams (constructeurs) op een rij, met nationaliteit en de constructeursstand per seizoen, inclusief punten en gewonnen races.' });
+    this.meta.updateTag({ name: 'keywords', content: 'formule 1, teams, constructeurs, constructeursstand' });
+    this.meta.updateTag({ name: 'author', content: 'Spuranthi Srirangam' });
+
     this.data.getTeams().subscribe((response) => {
       const sorted = [...(response ?? [])].sort((a, b) => a.name.localeCompare(b.name));
       this.teams.set(sorted);

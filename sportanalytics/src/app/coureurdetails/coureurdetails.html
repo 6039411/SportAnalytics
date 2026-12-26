@@ -5,7 +5,7 @@
 
 @if (driver(); as d) {
   <h1>{{ d.forename }} {{ d.surname }}</h1>
-  <p class="muted">Coureursprofiel en race-uitslagen</p>
+  <p>Profiel en alle race-uitslagen van {{ d.forename }} {{ d.surname }} ({{ d.nationality }}), met punten en team per Grand Prix.</p>
 
   <div class="kerb"></div>
 

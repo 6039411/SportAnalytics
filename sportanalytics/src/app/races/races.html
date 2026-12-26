@@ -2,7 +2,7 @@
   <header class="toolbar">
     <div>
       <h1>Seizoen {{ year() }}</h1>
-      <p class="muted">{{ races().length }} races</p>
+      <p>Bekijk alle {{ races().length }} Formule 1-races van seizoen {{ year() }}, met circuit, datum en de volledige uitslag.</p>
     </div>
 
     <label class="select">
@@ -29,7 +29,7 @@
           <a class="race" routerLink="/races/{{ race.year }}/{{ race.round_number }}">
             <span class="race__round" [attr.aria-label]="'Ronde ' + race.round_number">{{ race.round_number }}</span>
             <span class="race__body">
-              <span class="race__name">{{ race.name }}</span>
+              <h2 class="race__name">{{ race.name }}</h2>
               <span class="race__meta">
                 <span class="material-icons" aria-hidden="true">location_on</span>
                 {{ race.circuit }}, {{ race.country }}
@@ -54,8 +54,10 @@
 
 @if (results().length > 0) {
   <h1>{{ results()[0].race }} {{ year() }}</h1>
+  <p class="muted">Hieronder staan het podium en de volledige uitslag van de {{ results()[0].race }} in {{ year() }}: startpositie, aantal ronden, eindtijd en punten van elke coureur.</p>
   <div class="kerb"></div>
 
+    <h2 class="section-title">Podium</h2>
     <ol class="podium">
       @for (result of podium(); track result.resultid) {
         <li class="podium__item podium__item--{{ result.position }}">
@@ -73,6 +75,7 @@
       }
     </ol>
 
+    <h2 class="section-title">Volledige uitslag</h2>
     <div class="table-wrap">
       <table>
         <thead>
